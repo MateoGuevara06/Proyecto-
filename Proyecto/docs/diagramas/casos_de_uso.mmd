@@ -1,0 +1,22 @@
+flowchart LR
+    Usuario(["Usuario"])
+
+    subgraph Sistema["Generador y Analizador de Contraseñas Seguras"]
+        CU1["Configurar longitud (8-64)"]
+        CU2["Seleccionar tipos de caracteres"]
+        CU3["Validar configuración"]
+        CU4["Generar contraseña segura"]
+        CU5["Evaluar fortaleza"]
+        CU6["Ver resumen de sesión"]
+        CU7["Salir del sistema"]
+    end
+
+    Usuario --> CU1
+    Usuario --> CU2
+    Usuario --> CU6
+    Usuario --> CU7
+
+    CU1 -.->|"<<include>>"| CU3
+    CU2 -.->|"<<include>>"| CU3
+    CU3 -.->|"<<include>>"| CU4
+    CU4 -.->|"<<include>>"| CU5

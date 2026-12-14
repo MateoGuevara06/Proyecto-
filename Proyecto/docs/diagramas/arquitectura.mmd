@@ -1,0 +1,18 @@
+flowchart TB
+    Usr["Usuario (Consola / Terminal)"]
+
+    subgraph App["Aplicación CLI en Python"]
+        Main["main.py\n(Menú, entradas, historial y resumen)"]
+        Val["validador.py\n(Reglas de longitud y categorías)"]
+        GenMod["generador.py\n(Pool, selección segura y mezcla)"]
+        Ana["analizador.py\n(Puntaje 0-100 y nivel de fortaleza)"]
+        Cfg["config.py\n(Límites y tuplas de caracteres)"]
+    end
+
+    Usr <-->|"Entradas y salidas"| Main
+    Main -->|"Valida parámetros"| Val
+    Val -->|"Lee límites"| Cfg
+    Main -->|"Solicita clave"| GenMod
+    GenMod -->|"Lee conjuntos y mezcla con secrets"| Cfg
+    Main -->|"Evalúa clave"| Ana
+    Ana -->|"Comprueba categorías"| Cfg
